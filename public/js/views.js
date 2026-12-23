@@ -4,11 +4,13 @@ import { state, t, esc, liveClock, statusText, chatHtml, moveRows } from './core
 export function setupHtml() {
   const tcButtons = Object.values(TIME_CONTROLS)
     .map((tc) => `<button class="tc-btn ${state.tcKey === tc.key ? 'on' : ''}" data-tc="${tc.key}">${tc.name}</button>`).join('');
-  const onlineArea = state.queue.active
-    ? `<div class="searching"><span class="spinner"></span> <span>${t('searching')}</span> <span id="queueLeft" class="muted"></span><button class="btn ghost small" id="cancelQueue">${t('cancelSearch')}</button></div>`
-    : state.queue.noOpp
-      ? `<div class="notice"><div>${t('noOpponent')}</div><div class="row"><button class="btn primary" id="botFallback">${t('playBotUnrated')}</button><button class="btn ghost" id="searchAgain">${t('searchAgain')}</button></div></div>`
-      : `<button class="btn primary big" id="findBtn">${t('findOpponent')}</button>`;
+  const onlineArea = state.staticMode
+    ? `<div class="notice small">${t('staticNote')}</div>`
+    : state.queue.active
+      ? `<div class="searching"><span class="spinner"></span> <span>${t('searching')}</span> <span id="queueLeft" class="muted"></span><button class="btn ghost small" id="cancelQueue">${t('cancelSearch')}</button></div>`
+      : state.queue.noOpp
+        ? `<div class="notice"><div>${t('noOpponent')}</div><div class="row"><button class="btn primary" id="botFallback">${t('playBotUnrated')}</button><button class="btn ghost" id="searchAgain">${t('searchAgain')}</button></div></div>`
+        : `<button class="btn primary big" id="findBtn">${t('findOpponent')}</button>`;
   const lvlButtons = [[1, 'easy'], [2, 'medium'], [3, 'hard']]
     .map(([lvl, k]) => `<button class="tc-btn ${state.botLevel === lvl ? 'on' : ''}" data-botlvl="${lvl}">${t(k)}</button>`).join('');
   const meLine = state.me

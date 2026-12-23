@@ -5,7 +5,7 @@ import { pickBotMove } from '../../src/engine.js';
 import { STR } from './i18n.js';
 import { RULES } from './rules.js';
 import { renderBoard, findKingSquare } from './board.js';
-import { state, t, $, esc, liveClock, currentGame, chatHtml, statusText, reasonText } from './core.js';
+import { state, t, $, esc, liveClock, currentGame, chatHtml, statusText, reasonText, detectMode } from './core.js';
 import { setupHtml, gameHtml } from './views.js';
 
 // ---------- socket wiring ----------
@@ -199,6 +199,7 @@ function bindPlay() {
 }
 
 function startFind() {
+  if (state.staticMode) { toast(t('onlineNeedsServer')); return; }
   if (!requireLogin()) return;
   if (!state.socket || !state.socket.connected) connectSocket();
   state.queue.noOpp = false;
@@ -297,6 +298,14 @@ function renderModal() {
     form.onsubmit = async (e) => {
       e.preventDefault();
       const name = (document.getElementById('loginName').value || '').trim();
+      if (state.staticMode) {
+        if (!/^[A-Za-z0-9][A-Za-z0-9 _-]{2,15}$/.test(name)) { document.getElementById('loginErr').textContent = t('loginErr'); return; }
+        state.me = { name, rating: 1200, points: 0, token: 'local-demo' };
+        localStorage.setItem('cp_me', JSON.stringify(state.me));
+        state.modal = null;
+        renderModal(); applyStatic();
+        return;
+      }
       try {
         const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) });
         const data = await res.json();
@@ -383,6 +392,15 @@ function updateMeBadge() {
 
 async function renderLeaderboard() {
   const box = document.getElementById('view-leaderboard');
+  if (state.staticMode) {
+    const note = `<div class="panel muted small">${t('staticNote')}</div>`;
+    if (!state.me) { box.innerHTML = `<h1 class="page-title">${t('leaderboardTitle')}</h1>${note}<div class="panel muted">${t('noPlayersYet')}</div>`; return; }
+    const p = state.me;
+    box.innerHTML = `<h1 class="page-title">${t('leaderboardTitle')}</h1>${note}
+      <div class="table-wrap"><table class="lb-table"><thead><tr><th>${t('rankCol')}</th><th>${t('playerCol')}</th><th>${t('ratingCol')}</th><th>${t('pointsCol')}</th><th>${t('gamesCol')}</th><th>${t('winsShort')}/${t('drawsShort')}/${t('lossesShort')}</th></tr></thead>
+      <tbody><tr><td>1</td><td><b>${esc(p.name)}</b></td><td>${p.rating}</td><td>${p.points || 0}</td><td>0</td><td>0/0/0</td></tr></tbody></table></div>`;
+    return;
+  }
   box.innerHTML = `<h1 class="page-title">${t('leaderboardTitle')}</h1><div class="panel">${t('loading')}</div>`;
   try {
     const res = await fetch('/api/leaderboard');
@@ -466,8 +484,12 @@ function init() {
   if (langBtn) langBtn.onclick = () => { state.lang = state.lang === 'en' ? 'hi' : 'en'; localStorage.setItem('cp_lang', state.lang); applyStatic(); };
   const meBtn = document.getElementById('meBtn');
   if (meBtn) meBtn.onclick = openLogin;
-  if (state.me) connectSocket();
   applyStatic();
+  detectMode().then((isStatic) => {
+    state.staticMode = isStatic;
+    if (state.me && !isStatic) connectSocket();
+    applyStatic();
+  });
   setInterval(tick, 200);
 }
 

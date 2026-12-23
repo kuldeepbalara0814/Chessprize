@@ -43,6 +43,10 @@ Covers Glicko-2 math, bot engine, game clocks/checkmate/draws, and a full 2-sock
 
 Note: Render's free filesystem is ephemeral — `data/db.json` resets on redeploy/sleep. That's fine for testing; move to Postgres before real users.
 
+### GitHub Pages (static demo only)
+
+GitHub Pages serves static files only — it cannot run the Node/Socket.IO server, so online 2-player matches need a server host. The `gh-pages` branch carries a static demo build (Bot practice + rules work fully; Online card shows a notice). URL: `https://kuldeepbalara0814.github.io/Chessprize/`
+
 ## Push from Termux / GitHub
 
 Repo: `https://github.com/kuldeepbalara0814/Chessprize.git`

@@ -21,6 +21,7 @@ export const state = {
   promo: null,
   modal: null,
   resultModal: null,
+  staticMode: false,
 };
 
 export function t(key, vars) {
@@ -107,6 +108,17 @@ export function statusText(g) {
 export function chatHtml(m) {
   const mine = state.online && m.from === state.online.color;
   return `<div class="chat-msg ${mine ? 'mine' : ''}"><span class="chat-who">${esc(mine ? t('youTag') : m.name)}</span> ${esc(m.text)}</div>`;
+}
+
+export async function detectMode() {
+  try {
+    const res = await fetch('api/health', { cache: 'no-store' });
+    if (!res.ok) return true;
+    const data = await res.json();
+    return !(data && data.ok);
+  } catch (err) {
+    return true;
+  }
 }
 
 export function moveRows(moves) {

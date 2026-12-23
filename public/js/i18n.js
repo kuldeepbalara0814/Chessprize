@@ -88,6 +88,9 @@ export const STR = {
     botTag: 'Bot',
     ratedTag: 'Rated',
     unratedTag: 'Unrated',
+    staticNote: 'Static demo mode (GitHub Pages): Bot practice, board and rules work here. For 2-player online matches a server is needed (Render / other host).',
+    onlineNeedsServer: 'Online match needs the server. Play a Bot for now.',
+    localPlayer: 'Local demo player',
   },
   hi: {
     navPlay: 'Khelo',
@@ -177,5 +180,8 @@ export const STR = {
     botTag: 'Bot',
     ratedTag: 'Rated',
     unratedTag: 'Unrated',
+    staticNote: 'Static demo mode (GitHub Pages): Bot practice, board aur rules yahan chalte hain. 2-player online match ke liye server chahiye (Render / dusra host).',
+    onlineNeedsServer: 'Online match ke liye server chahiye. Abhi Bot se khelo.',
+    localPlayer: 'Local demo player',
   },
 };
