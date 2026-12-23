@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>ChessPrize — Free Online Chess</title>
+  <meta name="description" content="ChessPrize — free online chess with friends, bots, ratings, leaderboard, Game Review and rules in English + Hinglish." />
+  <meta name="theme-color" content="#0f1225" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="brandBtn" type="button"><span class="brand-knight">♞</span> ChessPrize</button>
+    <nav class="nav">
+      <button class="nav-btn" data-nav="play" id="navPlay" type="button">Play</button>
+      <button class="nav-btn" data-nav="leaderboard" id="navBoard" type="button">Leaderboard</button>
+      <button class="nav-btn" data-nav="rules" id="navRules" type="button">Rules</button>
+    </nav>
+    <div class="top-right">
+      <button class="chip-btn" id="langBtn" type="button">EN</button>
+      <button class="chip-btn" id="meBtn" type="button">Sign in</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-play" class="view"></section>
+    <section id="view-leaderboard" class="view hidden"></section>
+    <section id="view-rules" class="view hidden"></section>
+  </main>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="./dist/app.js"></script>
+</body>
+</html>
